@@ -164,6 +164,20 @@
   .row.done .dl-s{color:#c8baa9}
   .row.done .dl-badge{filter:saturate(.35);opacity:.65}
 
+  /* ---------- 내 할 일 ---------- */
+  .todo-card{padding:13px 14px 12px;margin-bottom:12px}
+  .todo-head{display:flex;align-items:center;gap:11px;padding:0 0 4px}
+  .todo-ico{
+    flex:0 0 auto;width:36px;height:36px;border-radius:13px;
+    display:flex;align-items:center;justify-content:center;font-size:16px;line-height:1;
+    background:#eef8f0;border:1px solid #d9ecdf;
+  }
+  .todo-name{flex:1;min-width:0}
+  .todo-name b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.02em}
+  .todo-name span{display:block;margin-top:2px;font-size:10.5px;color:var(--ink3);font-weight:600}
+  .todo-card .it:first-of-type{border-top:0;padding-top:5px}
+  .todo-card .it .txt{font-size:12.5px}
+
   /* ---------- parts ---------- */
   .parts-head{display:flex;align-items:baseline;justify-content:space-between;padding:6px 6px 8px}
   .part{
@@ -252,7 +266,7 @@
 
     <div class="eyebrow">WORKSPACE</div>
     <h1>레떼네 님, 오늘 챙길 <span class="hl">4개 파트</span>가 준비돼 있어요</h1>
-    <p class="sub">지도 위 핀을 누르면 그 자리의 파트가 바로 열려요. 체크한 항목은 기기에 저장돼요.</p>
+    <p class="sub">맨 위 <b>내 할 일</b>부터 체크하고, 지도 위 핀을 누르면 그 자리의 파트가 바로 열려요. 체크한 항목은 기기에 저장돼요.</p>
 
     <div class="badges">
       <span class="badge"><i class="dot g"></i>가동 4파트</span>
@@ -265,6 +279,22 @@
       <span id="ddToday">오늘 마감 ·</span>
     </div>
   </header>
+
+  <!-- ================= 내 할 일 ================= -->
+  <section class="card todo-card" aria-label="내 할 일">
+    <div class="todo-head">
+      <span class="todo-ico">✅</span>
+      <span class="todo-name"><b>내 할 일</b><span>오늘 안에 하기 · 눌러서 체크</span></span>
+      <span class="prog" id="tdProg">0/2</span>
+    </div>
+    <div class="part-inner" style="padding-top:0">
+      <div class="it" data-k="td1" tabindex="0"><span class="chk" aria-hidden="true"></span><span class="txt"><b>풍선 영상 보고 녹음해 놓기</b></span></div>
+      <div class="it" data-k="td2" tabindex="0"><span class="chk" aria-hidden="true"></span><span class="txt"><b>첫째 영어 영상 시작해서 듣고 영어 하기</b></span></div>
+      <div class="tools">
+        <button class="copybtn" data-copy="✅ 내 할 일&#10;· 풍선 영상 보고 녹음해 놓기&#10;· 첫째 영어 영상 시작해서 듣고 영어 하기">이 할 일 복사</button>
+      </div>
+    </div>
+  </section>
 
   <!-- ================= OFFICE MAP ================= -->
   <section class="card map-card">
@@ -622,6 +652,16 @@
     });
     var dc = document.getElementById("dlCount");
     if (dc) dc.textContent = done + "/" + total;
+
+    var tp = document.getElementById("tdProg");
+    if (tp) {
+      var td = 0, tt = 0;
+      document.querySelectorAll(".todo-card .it[data-k]").forEach(function (el) {
+        tt++; if (state[el.getAttribute("data-k")]) td++;
+      });
+      tp.textContent = td + "/" + tt;
+      tp.classList.toggle("full", tt > 0 && td === tt);
+    }
 
     document.querySelectorAll(".part").forEach(function (p) {
       var d = 0, t = 0;
