@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.className+=" js";</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4ead9">
+<title>레떼네 오피스</title>
+<meta name="description" content="레떼네 오피스 — 체험단, 12월 일정, 블로그·인스타, 쇼핑 메모를 한 화면에서 챙기는 작은 대시보드.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="레떼네 오피스">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23ffd24d'/%3E%3Cpath d='M62 30H38v40h24' fill='none' stroke='%23a8794a' stroke-width='11' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#efe5d5;
+    --paper:#fffdf8;
+    --paper2:#fdf7ec;
+    --line:#efe2d0;
+    --line2:#f5ecdd;
+    --ink:#4b3a2a;
+    --ink2:#7d6a56;
+    --ink3:#a79581;
+    --brown:#c08a58;
+    --pink:#e8837f;
+    --pink-soft:#fdeceb;
+    --yellow:#ffd24d;
+    --green:#6dbb85;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    -webkit-text-size-adjust:100%;
+    background:
+      radial-gradient(120% 55% at 50% -10%, #fff8ea 0%, rgba(255,248,234,0) 60%),
+      radial-gradient(90% 50% at 100% 100%, #f6e6cf 0%, rgba(246,230,207,0) 55%),
+      #efe5d5;
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",sans-serif;
+    -webkit-font-smoothing:antialiased;
+    font-size:15px;
+    line-height:1.5;
+  }
+  .wrap{max-width:440px;margin:0 auto;padding:14px 14px 46px}
+  .card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:24px;
+    box-shadow:0 14px 34px -22px rgba(126,93,58,.55), 0 1px 0 rgba(255,255,255,.9) inset;
+  }
+
+  /* ---------- header ---------- */
+  .header{position:relative;overflow:hidden;padding:20px 18px 17px;margin-bottom:12px}
+  .heart{position:absolute;right:-38px;top:-46px;width:168px;height:auto;opacity:.4;filter:blur(.4px);transform:rotate(8deg)}
+  .heart2{position:absolute;right:52px;top:64px;width:26px;height:auto;opacity:.35;transform:rotate(-12deg)}
+  .eyebrow{
+    position:relative;display:flex;align-items:center;gap:7px;
+    font-size:9px;font-weight:800;letter-spacing:.3em;color:#c2a384;
+  }
+  .eyebrow:before{content:"";width:15px;height:1px;background:#dcc3a8;display:block}
+  h1{
+    position:relative;
+    margin:9px 0 0;font-size:20px;line-height:1.44;font-weight:800;letter-spacing:-.03em;
+    word-break:keep-all;
+  }
+  h1 .hl{
+    color:#b9762f;white-space:nowrap;
+    background:linear-gradient(to top, rgba(255,228,166,.95) 0 30%, rgba(255,228,166,0) 30%);
+    padding:0 1px;border-radius:2px;
+  }
+  .sub{position:relative;margin:9px 0 0;font-size:12.5px;line-height:1.68;color:var(--ink2);word-break:keep-all}
+  .badges{position:relative;display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .badge{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:11px;font-weight:700;color:#6b5844;
+    background:#fffdf7;border:1px solid var(--line);border-radius:999px;padding:5px 10px 5px 8px;
+    box-shadow:0 1px 2px rgba(140,110,80,.05);
+  }
+  .dot{width:7px;height:7px;border-radius:50%;display:block}
+  .dot.g{background:#71c286;box-shadow:0 0 0 3px #eaf7ee}
+  .dot.r{background:#ee8b8b;box-shadow:0 0 0 3px #fdeeee}
+  .todaybar{position:relative;display:flex;align-items:center;gap:10px;margin-top:13px;font-size:10.5px;color:var(--ink3);font-weight:700;letter-spacing:.01em}
+  .todaybar .ln{flex:1;height:1px;background:linear-gradient(90deg,#efe0cb,rgba(239,224,203,0))}
+  #today{color:#96714b}
+  #ddToday{color:#c9836f}
+
+  /* ---------- section head ---------- */
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:0 4px 10px}
+  .cap{font-size:9px;font-weight:800;letter-spacing:.24em;color:#b79a7b}
+  .hint{font-size:10px;color:#c0af9d;font-weight:600}
+
+  /* ---------- map ---------- */
+  .map-card{padding:16px 12px 10px;margin-bottom:12px}
+  .map{position:relative;border-radius:18px;overflow:hidden;background:linear-gradient(180deg,#fdf4e5 0%,#faedda 100%)}
+  .map svg.room{display:block;width:100%;height:auto}
+  .pickle{animation:bob 4.4s ease-in-out infinite}
+  @keyframes bob{0%,100%{translate:0 0}50%{translate:0 -4px}}
+  .pin{
+    position:absolute;transform:translate(-50%,-50%);
+    display:inline-flex;align-items:center;gap:5px;
+    padding:4px 9px 4px 4px;
+    border:1px solid #e9d7bf;border-radius:999px;
+    background:rgba(255,253,247,.95);
+    box-shadow:0 4px 10px -3px rgba(126,93,58,.35), 0 1px 0 #fff inset;
+    font:inherit;font-size:10.5px;font-weight:800;color:#5d4835;letter-spacing:-.02em;
+    cursor:pointer;transition:transform .16s ease, box-shadow .16s ease, background .16s ease;
+    white-space:nowrap;
+  }
+  .pin .ico{
+    width:17px;height:17px;border-radius:50%;background:#faeeda;
+    display:flex;align-items:center;justify-content:center;font-size:9.5px;line-height:1;
+  }
+  .pin:hover{background:#fff;box-shadow:0 6px 14px -4px rgba(126,93,58,.45)}
+  .pin:active{transform:translate(-50%,-50%) scale(.95)}
+  .map-foot{display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 0 2px;font-size:10px;color:#bda98f;font-weight:600}
+
+  /* ---------- d-day ---------- */
+  .dl-card{padding:16px 14px 6px;margin-bottom:12px}
+  .dl-head{display:flex;align-items:center;justify-content:space-between;padding:0 2px 8px}
+  .dl-title{font-size:13px;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:6px}
+  .dl-title .cap{letter-spacing:.2em}
+  .count{font-size:10px;font-weight:800;color:#b08a5f;background:#fbf2e5;border:1px solid #f3e5d1;border-radius:999px;padding:3px 9px}
+  .row{
+    display:flex;gap:10px;align-items:flex-start;
+    padding:11px 2px;border-top:1px solid var(--line2);
+    cursor:pointer;transition:background .15s ease;
+    outline:none;
+  }
+  .row:first-of-type{border-top:0}
+  .row:focus-visible{background:#fdf8ee;border-radius:12px}
+  .dl-badge{
+    flex:0 0 auto;width:47px;padding:5px 0 4px;border-radius:10px;text-align:center;
+    background:var(--pink-soft);color:#d46f6f;
+  }
+  .dl-badge b{display:block;font-size:9px;font-weight:900;letter-spacing:.02em}
+  .dl-badge i{display:block;font-style:normal;font-size:8.5px;font-weight:700;opacity:.8;margin-top:1px}
+  .dl-badge.dn{background:#fbf2e3;color:#b4884f}
+  .dl-main{flex:1;min-width:0}
+  .dl-t{display:block;font-size:12.5px;font-weight:800;line-height:1.45;letter-spacing:-.02em;word-break:keep-all}
+  .dl-s{display:block;margin-top:3px;font-size:10.5px;line-height:1.5;color:#9b8a75;font-weight:500;word-break:keep-all}
+  .dl-link{
+    display:inline-flex;align-items:center;gap:3px;margin-top:6px;
+    font-size:10px;font-weight:800;color:#a8794a;text-decoration:none;
+    background:#fbf3e6;border:1px solid #efe0ca;border-radius:8px;padding:3px 7px;
+  }
+  .chk{
+    flex:0 0 auto;width:22px;height:22px;margin-top:1px;border-radius:8px;
+    border:1.6px solid #e5d5bf;background:#fffdf7;position:relative;
+    transition:background .18s ease,border-color .18s ease;
+  }
+  .chk:after{
+    content:"";position:absolute;left:7px;top:4px;width:6px;height:10px;
+    border-right:2px solid #fff;border-bottom:2px solid #fff;border-radius:1px;
+    transform:rotate(42deg) scale(.5);opacity:0;transition:.18s ease;
+  }
+  .row.done .chk{background:#e9a45f;border-color:#e9a45f}
+  .row.done .chk:after{opacity:1;transform:rotate(42deg) scale(1)}
+  .row.done .dl-t{color:#b6a692;text-decoration:line-through;text-decoration-color:#dccdb9}
+  .row.done .dl-s{color:#c8baa9}
+  .row.done .dl-badge{filter:saturate(.35);opacity:.65}
+
+  /* ---------- parts ---------- */
+  .parts-head{display:flex;align-items:baseline;justify-content:space-between;padding:6px 6px 8px}
+  .part{
+    margin-bottom:9px;border:1px solid var(--line);border-radius:20px;background:var(--paper);
+    box-shadow:0 12px 28px -24px rgba(126,93,58,.7);
+    transition:border-color .25s ease, box-shadow .25s ease;
+    scroll-margin-top:14px;
+    overflow:hidden;
+  }
+  .part.flash{border-color:#e6b47c;box-shadow:0 0 0 3px #fdf0da, 0 12px 28px -22px rgba(180,130,70,.8)}
+  .part-head{
+    width:100%;display:flex;align-items:center;gap:11px;padding:13px 14px;
+    background:none;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer;
+  }
+  .part-ico{
+    flex:0 0 auto;width:36px;height:36px;border-radius:13px;
+    display:flex;align-items:center;justify-content:center;font-size:16px;line-height:1;
+    background:#f9f0e2;border:1px solid #f2e4d0;
+  }
+  .part-name{flex:1;min-width:0}
+  .part-name b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.02em}
+  .part-name span{display:block;margin-top:2px;font-size:10.5px;color:var(--ink3);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .prog{flex:0 0 auto;font-size:9.5px;font-weight:800;color:#b08a5f;background:#fbf2e5;border-radius:999px;padding:3px 8px;letter-spacing:.02em}
+  .prog.full{color:#5f9b72;background:#edf7ef}
+  .chev{flex:0 0 auto;width:9px;height:9px;border-right:1.8px solid #cdb99f;border-bottom:1.8px solid #cdb99f;transform:rotate(45deg) translate(-2px,-2px);transition:transform .28s ease}
+  .part.open .chev{transform:rotate(225deg) translate(-1px,-1px)}
+  .part-body{height:0;overflow:hidden;transition:height .32s cubic-bezier(.4,0,.2,1)}
+  html:not(.js) .part-body{height:auto}
+  .part-inner{padding:0 14px 14px}
+  .it{
+    display:flex;gap:9px;align-items:flex-start;
+    padding:9px 0;border-top:1px dashed #f0e5d5;cursor:pointer;outline:none;
+  }
+  .it .chk{width:19px;height:19px;border-radius:6px}
+  .it .chk:after{left:6px;top:3px;width:5px;height:9px}
+  .it .txt{flex:1;font-size:11.8px;line-height:1.6;color:#5b4937;font-weight:500;word-break:keep-all}
+  .it .txt b{font-weight:800;color:#4b3a2a}
+  .it .txt em{font-style:normal;color:#9d8771;font-size:10.5px;display:block;margin-top:1px}
+  .it.done .txt{color:#bcae9c;text-decoration:line-through;text-decoration-color:#dbcdba}
+  .it.done .txt em{color:#cdbfae;text-decoration:none}
+  .chips{display:flex;flex-wrap:wrap;gap:5px;padding:9px 0 2px;border-top:1px dashed #f0e5d5}
+  .chip{font-size:10px;font-weight:800;color:#9a7a56;background:#fdf5e8;border:1px solid #f1e2cd;border-radius:999px;padding:4px 9px}
+  .tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:11px}
+  .copybtn{
+    display:inline-flex;align-items:center;gap:5px;
+    font:inherit;font-size:10.5px;font-weight:800;color:#97724b;
+    background:#fbf3e6;border:1px solid #efe0ca;border-radius:999px;padding:6px 11px;cursor:pointer;
+    transition:.15s ease;
+  }
+  .copybtn:active{transform:scale(.97)}
+  .copybtn.ok{background:#eef8f0;border-color:#cfe8d6;color:#4f8b64}
+  .mini{
+    display:inline-flex;align-items:center;gap:3px;
+    font:inherit;font-size:9.5px;font-weight:800;color:#a8804f;
+    background:#fffdf7;border:1px solid #eee0cb;border-radius:8px;padding:2px 6px;cursor:pointer;
+    vertical-align:1px;margin-left:2px;
+  }
+  .mini.ok{background:#eef8f0;border-color:#cfe8d6;color:#4f8b64}
+  .note{font-size:10px;color:#bfae9b;font-weight:600;line-height:1.6;padding:2px 0 0}
+
+  /* ---------- footer ---------- */
+  .foot{margin-top:16px;text-align:center;font-size:10px;color:#b9a68f;line-height:1.9;font-weight:600}
+  .foot b{color:#a78a68}
+  .reset{
+    margin-top:8px;font:inherit;font-size:9.5px;font-weight:700;color:#c3b3a0;
+    background:none;border:0;padding:4px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;
+  }
+  @media (max-width:360px){
+    h1{font-size:18.5px}
+    .pin{font-size:9.5px;padding:3px 8px 3px 3px}
+    .pin .ico{width:15px;height:15px;font-size:9px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none!important;animation:none!important}
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <!-- ================= HEADER ================= -->
+  <header class="card header">
+    <svg class="heart" viewBox="0 0 100 92" aria-hidden="true"><path d="M50 86S5 59 5 31C5 15.5 16.8 4.5 31 4.5c9.3 0 15.8 4.6 19 10.4 3.2-5.8 9.7-10.4 19-10.4C83.2 4.5 95 15.5 95 31 95 59 50 86 50 86z" fill="#fbd0cc"/></svg>
+    <svg class="heart2" viewBox="0 0 100 92" aria-hidden="true"><path d="M50 86S5 59 5 31C5 15.5 16.8 4.5 31 4.5c9.3 0 15.8 4.6 19 10.4 3.2-5.8 9.7-10.4 19-10.4C83.2 4.5 95 15.5 95 31 95 59 50 86 50 86z" fill="#fbd0cc"/></svg>
+
+    <div class="eyebrow">WORKSPACE</div>
+    <h1>레떼네 님, 오늘 챙길 <span class="hl">4개 파트</span>가 준비돼 있어요</h1>
+    <p class="sub">지도 위 핀을 누르면 그 자리의 파트가 바로 열려요. 체크한 항목은 기기에 저장돼요.</p>
+
+    <div class="badges">
+      <span class="badge"><i class="dot g"></i>가동 4파트</span>
+      <span class="badge"><i class="dot r"></i>곧 챙길 일정 8건</span>
+    </div>
+
+    <div class="todaybar">
+      <span id="today">2026.11.30 (월)</span>
+      <span class="ln"></span>
+      <span id="ddToday">오늘 마감 ·</span>
+    </div>
+  </header>
+
+  <!-- ================= OFFICE MAP ================= -->
+  <section class="card map-card">
+    <div class="sec-head"><span class="cap">OFFICE MAP · 4 ROOMS</span><span class="hint">핀을 눌러 이동</span></div>
+    <div class="map">
+      <svg class="room" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="레떼네 오피스 4개 방 지도">
+<defs>
+<linearGradient id="floorG" x1="0" y1="0" x2="0.32" y2="1">
+  <stop offset="0" stop-color="#f9ecd9"/><stop offset="1" stop-color="#f0dbc1"/>
+</linearGradient>
+<linearGradient id="wallL" x1="0" y1="0" x2="0.4" y2="1">
+  <stop offset="0" stop-color="#fffaf1"/><stop offset="1" stop-color="#fbf0df"/>
+</linearGradient>
+<linearGradient id="wallR" x1="0" y1="0" x2="0.6" y2="1">
+  <stop offset="0" stop-color="#fdf4e7"/><stop offset="1" stop-color="#f6e7d2"/>
+</linearGradient>
+<radialGradient id="warm" cx="0.5" cy="0.28" r="0.75">
+  <stop offset="0" stop-color="#fff6e2" stop-opacity="0.95"/>
+  <stop offset="1" stop-color="#fff6e2" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="winG" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#fffdf4"/><stop offset="1" stop-color="#ffeec9"/></linearGradient>
+<radialGradient id="shadowG" cx="0.5" cy="0.5" r="0.5">
+  <stop offset="0" stop-color="#c19b6c" stop-opacity="0.28"/>
+  <stop offset="1" stop-color="#c19b6c" stop-opacity="0"/>
+</radialGradient>
+</defs>
+<polygon points="40.0,186.0 200.0,100.0 200.0,12.0 40.0,98.0" fill="url(#wallL)"/>
+<polygon points="200.0,100.0 360.0,186.0 360.0,98.0 200.0,12.0" fill="url(#wallR)"/>
+<polyline points="40.0,98.0 200.0,12.0 360.0,98.0" fill="none" stroke="#e8d3b7" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="200.0" y1="100.0" x2="200.0" y2="12.0" stroke="#ecd9bf" stroke-width="1.4"/>
+<polygon points="200.0,100.0 360.0,186.0 200.0,272.0 40.0,186.0" fill="url(#floorG)"/>
+<g stroke="#ecd8bd" stroke-width="1" opacity="0.75"><line x1="66.7" y1="200.3" x2="226.7" y2="114.3"/><line x1="93.3" y1="214.7" x2="253.3" y2="128.7"/><line x1="120.0" y1="229.0" x2="280.0" y2="143.0"/><line x1="146.7" y1="243.3" x2="306.7" y2="157.3"/><line x1="173.3" y1="257.7" x2="333.3" y2="171.7"/><line x1="173.3" y1="114.3" x2="333.3" y2="200.3"/><line x1="146.7" y1="128.7" x2="306.7" y2="214.7"/><line x1="120.0" y1="143.0" x2="280.0" y2="229.0"/><line x1="93.3" y1="157.3" x2="253.3" y2="243.3"/><line x1="66.7" y1="171.7" x2="226.7" y2="257.7"/></g>
+<polyline points="40.0,186.0 200.0,100.0 360.0,186.0" fill="none" stroke="#e5ceb2" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="66.0,168.0 117.0,140.7 117.0,98.7 66.0,126.0" fill="url(#winG)" stroke="#e9cfa9" stroke-width="3.0" stroke-linejoin="round"/>
+<polygon points="70.0,162.0 113.0,142.7 113.0,101.7 70.0,119.0" fill="#fffaea" stroke="#f2ddbd" stroke-width="1.0" stroke-linejoin="round"/>
+<ellipse cx="87.5" cy="137.4" rx="15" ry="9" fill="#fff3c0" opacity="0.75"/>
+<line x1="91.5" y1="154.4" x2="91.5" y2="112.4" stroke="#eed6b4" stroke-width="2"/>
+<polygon points="62.0,169.0 121.0,141.7 121.0,146.7 62.0,174.0" fill="#e7c69f"/>
+<polygon points="248.0,104.0 277.9,120.0 277.9,94.0 248.0,78.0" fill="#fffaf2" stroke="#e0bd94" stroke-width="2.6" stroke-linejoin="round"/><polygon points="251.0,100.0 275.6,113.2 275.6,95.2 251.0,82.0" fill="#f7e3c9"/>
+<path d="M256.0 96.0 q6 -7 12 0 q-6 6 -12 0 Z" fill="#eab98f"/>
+<polygon points="300.0,120.0 322.9,132.2 322.9,112.2 300.0,100.0" fill="#fffaf2" stroke="#e0bd94" stroke-width="2.6" stroke-linejoin="round"/><polygon points="303.0,116.0 320.6,125.4 320.6,113.4 303.0,104.0" fill="#fbeeda"/>
+<path d="M150.0 61.8 Q150.0 66.0 154.2 66.0 Q150.0 66.0 150.0 70.2 Q150.0 66.0 145.8 66.0 Q150.0 66.0 150.0 61.8 Z" fill="#f3dcb8" opacity="0.9"/>
+<path d="M176.0 81.4 Q176.0 84.0 178.6 84.0 Q176.0 84.0 176.0 86.6 Q176.0 84.0 173.4 84.0 Q176.0 84.0 176.0 81.4 Z" fill="#f3dcb8" opacity="0.8"/>
+<path d="M232.0 42.8 Q232.0 46.0 235.2 46.0 Q232.0 46.0 232.0 49.2 Q232.0 46.0 228.8 46.0 Q232.0 46.0 232.0 42.8 Z" fill="#f5e2c6" opacity="0.85"/>
+<path d="M318.0 71.0 Q318.0 74.0 321.0 74.0 Q318.0 74.0 318.0 77.0 Q318.0 74.0 315.0 74.0 Q318.0 74.0 318.0 71.0 Z" fill="#f2dcc0" opacity="0.8"/>
+<path d="M96.0 119.6 Q96.0 122.0 98.4 122.0 Q96.0 122.0 96.0 124.4 Q96.0 122.0 93.6 122.0 Q96.0 122.0 96.0 119.6 Z" fill="#f2dcc0" opacity="0.7"/>
+<ellipse cx="196" cy="206" rx="88" ry="39" fill="#f8e8d7" stroke="#eed7bd" stroke-width="1.6"/>
+<ellipse cx="196" cy="206" rx="70" ry="30.5" fill="none" stroke="#fff8ee" stroke-width="3" stroke-dasharray="5 6" opacity="0.9"/>
+<ellipse cx="196" cy="206" rx="40" ry="17" fill="#fdf3e6" opacity="0.85"/>
+<polygon points="220.4,155.4 275.0,184.5 275.0,108.5 220.4,79.4" fill="#ddb88e" stroke="#c39672" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="292.6,175.1 275.0,184.5 275.0,108.5 292.6,99.1" fill="#cfa47a" stroke="#c39672" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="238.0,70.0 292.6,99.1 275.0,108.5 220.4,79.4" fill="#ebcfa9" stroke="#c39672" stroke-width="1.2" stroke-linejoin="round"/>
+<g transform="matrix(0.880,0.470,0,1,220.4,155.4)">
+<rect x="0" y="-76" width="62" height="76" fill="#f6e6d0"/>
+<rect x="2" y="-56" width="58" height="3.4" fill="#e0bd94"/>
+<rect x="2" y="-38" width="58" height="3.4" fill="#e0bd94"/>
+<rect x="2" y="-20" width="58" height="3.4" fill="#e0bd94"/>
+<rect x="5" y="-73" width="6" height="17" rx="1.2" fill="#e2a17d"/>
+<rect x="12" y="-70" width="5" height="14" rx="1.2" fill="#a9c6b8"/>
+<rect x="18" y="-75" width="7" height="19" rx="1.2" fill="#eac46b"/>
+<rect x="26" y="-71" width="5" height="15" rx="1.2" fill="#c7b0d6"/>
+<rect x="32" y="-74" width="6" height="18" rx="1.2" fill="#9fb7cf"/>
+<rect x="39" y="-69" width="5" height="13" rx="1.2" fill="#dd9494"/>
+<rect x="46" y="-72" width="8" height="16" rx="1.2" fill="#d9b48a"/>
+<rect x="5" y="-54" width="7" height="16" rx="1.2" fill="#dd9494"/>
+<rect x="13" y="-56" width="5" height="18" rx="1.2" fill="#9fb7cf"/>
+<rect x="19" y="-52" width="6" height="14" rx="1.2" fill="#e2a17d"/>
+<rect x="26" y="-55" width="5" height="17" rx="1.2" fill="#eac46b"/>
+<rect x="32" y="-53" width="7" height="15" rx="1.2" fill="#a9c6b8"/>
+<rect x="41" y="-56" width="5" height="18" rx="1.2" fill="#c7b0d6"/>
+<rect x="5" y="-35" width="6" height="15" rx="1.2" fill="#a9c6b8"/>
+<rect x="12" y="-38" width="7" height="18" rx="1.2" fill="#eac46b"/>
+<rect x="20" y="-33" width="5" height="13" rx="1.2" fill="#dd9494"/>
+<rect x="26" y="-36" width="8" height="16" rx="1.2" fill="#c7b0d6"/>
+<rect x="35" y="-37" width="5" height="17" rx="1.2" fill="#e2a17d"/>
+<rect x="43" y="-31" width="15" height="4" rx="1.5" fill="#d9b48a"/>
+<rect x="44" y="-34" width="13" height="3.4" rx="1.4" fill="#9fb7cf"/>
+</g>
+<line x1="120.0" y1="196.0" x2="120.0" y2="177.0" stroke="#c99f74" stroke-width="3.4" stroke-linecap="round"/>
+<line x1="136.7" y1="230.3" x2="136.7" y2="211.3" stroke="#b98d63" stroke-width="3.4" stroke-linecap="round"/>
+<line x1="96.2" y1="208.7" x2="96.2" y2="189.7" stroke="#c99f74" stroke-width="3.4" stroke-linecap="round"/>
+<line x1="160.5" y1="217.6" x2="160.5" y2="198.6" stroke="#b98d63" stroke-width="3.4" stroke-linecap="round"/>
+<polygon points="96.2,189.7 136.7,211.3 136.7,205.8 96.2,184.2" fill="#d8b58c" stroke="#bd9166" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="160.5,198.6 136.7,211.3 136.7,205.8 160.5,193.1" fill="#cba077" stroke="#bd9166" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="120.0,171.5 160.5,193.1 136.7,205.8 96.2,184.2" fill="#eacfab" stroke="#bd9166" stroke-width="1.2" stroke-linejoin="round"/>
+<g transform="matrix(0.880,0.470,-0.880,0.470,120.0,171.5)">
+<rect x="7" y="6" width="17" height="11" rx="2" fill="#fffaf0" stroke="#e5cba8" stroke-width="1"/>
+<rect x="9" y="8" width="13" height="7" rx="1.3" fill="#f7e5cc"/>
+<rect x="27" y="16" width="13" height="4.4" rx="1.6" fill="#a9c6b8"/>
+<rect x="28" y="20" width="11" height="4" rx="1.5" fill="#eac46b"/>
+<circle cx="37" cy="8" r="4" fill="#fffdf6" stroke="#e0c4a0" stroke-width="1.1"/>
+<circle cx="37" cy="8" r="2.2" fill="#d9a98a" opacity="0.8"/>
+</g>
+<polygon points="101.3,149.9 118.0,158.9 118.0,172.2 105.6,165.6" fill="#cd8b6c" stroke="#b87454" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="134.7,149.9 118.0,158.9 118.0,172.2 130.4,165.6" fill="#c07f60" stroke="#b87454" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="118.0,141.0 134.7,149.9 118.0,158.9 101.3,149.9" fill="#e6ab8c" stroke="#b87454" stroke-width="1.1" stroke-linejoin="round"/>
+<ellipse cx="118.0" cy="149.9" rx="6.4" ry="3" fill="#a9663f"/>
+<ellipse cx="103.0" cy="136.9" rx="17" ry="7.5" fill="#9dc79a" transform="rotate(-34 103.0 136.9)"/>
+<ellipse cx="131.0" cy="134.9" rx="16" ry="7" fill="#a9cfa4" transform="rotate(28 131.0 134.9)"/>
+<ellipse cx="113.0" cy="119.9" rx="19" ry="8" fill="#8fbf8f" transform="rotate(-6 113.0 119.9)"/>
+<ellipse cx="125.0" cy="124.9" rx="15" ry="6.8" fill="#b3d4ac" transform="rotate(48 125.0 124.9)"/>
+<ellipse cx="116.0" cy="130.9" rx="20" ry="7.5" fill="#a3c99e" transform="rotate(3 116.0 130.9)"/>
+<ellipse cx="118.0" cy="139.9" rx="3.2" ry="3.6" fill="#7fb080"/>
+<polygon points="236.6,208.3 257.8,219.6 257.8,202.6 236.6,191.3" fill="#ecc7b5" stroke="#d8ab97" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="277.1,209.3 257.8,219.6 257.8,202.6 277.1,192.3" fill="#e3b9a6" stroke="#d8ab97" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="256.0,181.0 277.1,192.3 257.8,202.6 236.6,191.3" fill="#f6dccd" stroke="#d8ab97" stroke-width="1.1" stroke-linejoin="round"/>
+<g transform="matrix(0.880,0.470,-0.880,0.470,256.0,181.0)">
+<rect x="4" y="4" width="16" height="13" rx="4" fill="#fdece2"/>
+</g>
+<ellipse cx="200" cy="212" rx="42" ry="11" fill="url(#shadowG)"/>
+<g class="pickle" transform="translate(200,152) rotate(-2)"><path d="M 30 -34 H -20 V 34 H 30" fill="none" stroke="#e0a82b" stroke-width="34" stroke-linecap="round" stroke-linejoin="round" transform="translate(0,3)" opacity="0.55"/><path d="M 8 -12 H -4 V 12 H 8 V 20 H -12 V -20 H 8 Z" fill="#ffe9a8" opacity="0"/><path d="M 30 -34 H -20 V 34 H 30" fill="none" stroke="#ffd24d" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/><path d="M 22 -36 H -14" fill="none" stroke="#ffe694" stroke-width="8" stroke-linecap="round" opacity="0.85"/><path d="M -22 -20 V 26" fill="none" stroke="#ffe694" stroke-width="6" stroke-linecap="round" opacity="0.45"/><ellipse cx="7" cy="-3" rx="25" ry="23" fill="#ffe27a"/><ellipse cx="7" cy="-3" rx="25" ry="23" fill="none" stroke="#ffd24d" stroke-width="2" opacity="0.6"/><ellipse cx="0" cy="-7" rx="4.4" ry="5" fill="#5c422b"/><ellipse cx="17" cy="-7" rx="4.4" ry="5" fill="#5c422b"/><circle cx="1.4" cy="-8.8" r="1.5" fill="#fff" opacity="0.95"/><circle cx="18.4" cy="-8.8" r="1.5" fill="#fff" opacity="0.95"/><path d="M 4 4 q 4.5 5 9 0" fill="none" stroke="#5c422b" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="-8" cy="4" rx="3.6" ry="2.4" fill="#f9a6a0" opacity="0.6"/><ellipse cx="24" cy="4" rx="3.6" ry="2.4" fill="#f9a6a0" opacity="0.6"/></g>
+<path d="M316.0 203.4 Q316.0 208.0 320.6 208.0 Q316.0 208.0 316.0 212.6 Q316.0 208.0 311.4 208.0 Q316.0 208.0 316.0 203.4 Z" fill="#f6d9a8" opacity="0.95"/>
+<path d="M84.0 210.6 Q84.0 214.0 87.4 214.0 Q84.0 214.0 84.0 217.4 Q84.0 214.0 80.6 214.0 Q84.0 214.0 84.0 210.6 Z" fill="#f6d9a8" opacity="0.8"/>
+</svg>
+      <button class="pin" data-target="p-trial" style="left:16%;top:21%"><span class="ico">📣</span>체험단</button>
+      <button class="pin" data-target="p-cal" style="left:79%;top:19%"><span class="ico">🗓️</span>12월 일정</button>
+      <button class="pin" data-target="p-blog" style="left:21%;top:72%"><span class="ico">✍️</span>블로그·인스타</button>
+      <button class="pin" data-target="p-shop" style="left:80%;top:69%"><span class="ico">🛒</span>쇼핑 메모</button>
+    </div>
+    <div class="map-foot">노란 ㄷ이 지키는 레떼네 오피스 · 방 4개</div>
+  </section>
+
+  <!-- ================= D-DAY ================= -->
+  <section class="card dl-card">
+    <div class="dl-head">
+      <div class="dl-title"><span class="cap">DEADLINE</span> 이번 주 마감 &amp; 다가오는 D-DAY</div>
+      <span class="count" id="dlCount">0/8</span>
+    </div>
+
+    <div class="row" data-k="dl1" tabindex="0">
+      <span class="dl-badge" data-dd="2026-11-30"><b>D-DAY</b><i>11/30</i></span>
+      <span class="dl-main">
+        <span class="dl-t">카카오 선물하기 체험단 오늘 마감 10건</span>
+        <span class="dl-s">코스알엑스 패드 · 에토 퍼 부츠 · 호빵맨 런치박스 · 빌리엔젤 케이크 · 손난로 핫팩 등</span>
+        <a class="dl-link" href="https://gift.kakao.com/page/33325" target="_blank" rel="noopener noreferrer">바로가기 <span aria-hidden="true">↗</span></a>
+      </span>
+      <span class="chk" aria-hidden="true"></span>
+    </div>
+
+    <div class="row" data-k="dl2" tabindex="0">
+      <span class="dl-badge" data-dd="2026-12-01"><b>D-1</b><i>12/01</i></span>
+      <span class="dl-main">
+        <span class="dl-t">헤어 예약 19:00</span>
+        <span class="dl-s">펌 컨설팅 · 수석실장 예약</span>
+      </span>
+      <span class="chk" aria-hidden="true"></span>
+    </div>
+
+    <div class="row" data-k="dl3" tabindex="0">
+      <span class="dl-badge" data-dd="2026-12-02"><b>D-2</b><i>12/02</i></span>
+      <span class="dl-main">
+        <span class="dl-t">SSG 체험단 당첨 확인 18:10</span>
+        <span class="dl-s">베라수플러스 · KU 콩두유</span>
+      </span>
+      <span class="chk" aria-hidden="true"></span>
+    </div>
+
+    <div class="row" data-k="dl4" tabindex="0">
+      <span class="dl-badge" data-dd="2026-12-04"><b>D-4</b><i>12/04</i></span>
+      <span class="dl-main">
+        <span class="dl-t">치과 예약 14:00 &amp; 19:30</span>
+        <span class="dl-s">오후 2시 · 저녁 7시 30분 두 곳</span>
+      </span>
+      <span class="chk" aria-hidden="true"></span>
+    </div>
+
+    <div class="row" data-k="dl5" tabindex="0">
+      <span class="dl-badge" data-dd="2026-12-05"><b>D-5</b><i>12/05</i></span>
+      <span class="dl-main">
+        <span class="dl-t">치과 예약 14:00 (확인중)</span>
+        <span class="dl-s">확정되면 다시 알려드릴게요</span>
+      </span>
+      <span class="chk" aria-hidden="true"></span>
+    </div>
+
+    <div class="row" data-k="dl6" tabindex="0">
+      <span class="dl-badge" data-dd="2026-12-17"><b>D-17</b><i>12/17</i></span>
+      <span class="dl-main">
+        <span class="dl-t">크리스마스 선물 미리 구매</span>
+        <span class="dl-s">12/21(월) 어린이집 전달용 · 미리 사두면 여유 있어요</span>
+      </span>
+      <span class="chk" aria-hidden="true"></span>
+    </div>
+
+    <div class="row" data-k="dl7" tabindex="0">
+      <span class="dl-badge" data-dd="2026-12-21"><b>D-21</b><i>12/21</i></span>
+      <span class="dl-main">
+        <span class="dl-t">크리스마스 선물 어린이집 전달</span>
+      </span>
+      <span class="chk" aria-hidden="true"></span>
+    </div>
+
+    <div class="row" data-k="dl8" tabindex="0">
+      <span class="dl-badge" data-dd="2026-12-22"><b>D-22</b><i>12/22</i></span>
+      <span class="dl-main">
+        <span class="dl-t">학교 예비소집일 15:00</span>
+        <span class="dl-s">입학 준비 서류 챙기기</span>
+      </span>
+      <span class="chk" aria-hidden="true"></span>
+    </div>
+  </section>
+
+  <!-- ================= PARTS ================= -->
+  <div class="parts-head"><span class="cap">ROOM DETAIL</span><span class="hint">눌러서 펼치기</span></div>
+
+  <!-- 체험단 -->
+  <section class="part" id="p-trial">
+    <button class="part-head" aria-expanded="false">
+      <span class="part-ico">📣</span>
+      <span class="part-name"><b>체험단</b><span>오늘 마감 10건 · SSG 당첨 확인 대기</span></span>
+      <span class="prog">0/4</span>
+      <span class="chev" aria-hidden="true"></span>
+    </button>
+    <div class="part-body"><div class="part-inner">
+      <div class="it" data-k="t1" tabindex="0"><span class="chk" aria-hidden="true"></span><span class="txt"><b>카카오 선물하기</b> 오늘 마감 10건 · 신규 10건<em>코스알엑스 패드 · 에토 퍼 부츠 · 호빵맨 런치박스 · 빌리엔젤 케이크 · 손난로 핫팩 등</em></span></div>
+      <div class="it" data-k="t2" tabindex="0"><span class="chk" aria-hidden="true"></span><span class="txt"><b>SSG 체험단</b> 12/2 18:10 당첨 확인<em>베라수플러스 · KU 콩두유</em></span></div>
+      <div class="it" data-k="t3" tabindex="0"><span class="chk" aria-hidden="true"></span><span class="txt"><b>연말 설문 6건</b> 당첨 문자 대기</span></div>
+      <div class="it" data-k="t4" tabindex="0"><span class="chk" aria-hidden="true"></span><span class="txt"><b>리뷰 대기</b> 농심 누룽지팝<em>완성본 전달됨 · 발행만 남음</em></span></div>
+      <div class="chips">
+        <span class="chip">100% 무료만</span><span class="chip">금·토·일</span>
+        <span class="chip">선결제·배송비 금지</span>
+      </div>
+      <div class="tools">
+        <button class="copybtn" data-copy="📣 체험단&#10;· 카카오 선물하기 오늘 마감 10건 · 신규 10건 (코스알엑스 패드, 에토 퍼 부츠, 호빵맨 런치박스, 빌리엔젤 케이크, 손난로 핫팩 등)&#10;  https://gift.kakao.com/page/33325&#10;· SSG 12/2 18:10 당첨 확인 (베라수플러스 · KU 콩두유)&#10;· 연말 설문 6건 당첨 문자 대기&#10;· 리뷰 대기: 농심 누룽지팝&#10;기준: 100% 무료만 / 금·토·일 / 선결제·배송비 금지">이 파트 복사</button>
+        <button class="copybtn" data-copy="https://gift.kakao.com/page/33325">카톡 링크 복사</button>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- 12월 일정 -->
+  <section class="part" id="p-cal">
+    <button class="part-head" aria-expanded="false">
+      <span class="part-ico">🗓️</span>
+      <span class="part-name"><b>12월 일정</b><span>12/1 헤어부터 12/22 예비소집일까지</span></span>
+      <span class="prog">0/6</span>
+      <span class="chev" aria-hidden="true"></span>
+    </button>
+    <div class="part-body"><div class="part-inner">
+      <div class="it" data-k="c1" tabindex="0"><span class="chk" aria-hidden="true"></span><span class="txt"><b>12/1(화) 19:00 헤어 예약</b><em>펌 컨설팅 · 수석실장</em></span></div>
+      <div class="it" data-k="c2" tabindex="0"><span class="chk" aria-hidden="true"></span><span class="txt"><b>12/4(금) 14:00 &amp; 19:30 치과 예약</b><em>오후 두 곳 연달아</em></span></div>
+      <div class="it" data-k="c3" tabindex="0"><span class="chk" aria-hidden="true"></span><span class="txt"><b>12/5(토) 14:00 치과 예약</b><em>예약 확인중 · 확정되면 알림</em></span></div>
+      <div class="it" data-k="c4" tabindex="0"><span class="chk" aria-hidden="true"></span><span class="txt"><b>12/17(목) 크리스마스 선물 미리 구매</b><em>12/21 전달용 · 미리 사두면 여유 있어요</em></span></div>
+      <div class="it" data-k="c5" tabindex="0"><span class="chk" aria-hidden="true"></span><span class="txt"><b>12/21(월) 선물 어린이집 전달</b></span></div>
+      <div class="it" data-k="c6" tabindex="0"><span class="chk" aria-hidden="true"></span><span class="txt"><b>12/22(화) 15:00 학교 예비소집일</b><em>입학 준비 서류 챙기기</em></span></div>
+      <div class="tools">
+        <button class="copybtn" data-copy="🗓️ 12월 일정&#10;· 12/1(화) 19:00 헤어 예약 (펌 컨설팅 · 수석실장)&#10;· 12/4(금) 14:00 &amp; 19:30 치과 예약&#10;· 12/5(토) 14:00 치과 예약 (확인중)&#10;· 12/17(목) 크리스마스 선물 미리 구매&#10;· 12/21(월) 선물 어린이집 전달&#10;· 12/22(화) 15:00 학교 예비소집일">이 파트 복사</button>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- 블로그·인스타 -->
+  <section class="part" id="p-blog">
+    <button class="part-head" aria-expanded="false">
+      <span class="part-ico">✍️</span>
+      <span class="part-name"><b>블로그·인스타</b><span>발행 대기 2 · 릴스 2 · 영상 1</span></span>
+      <span class="prog">0/6</span>
+      <span class="chev" aria-hidden="true"></span>
+    </button>
+    <div class="part-body"><div class="part-inner">
+      <div class="it" data-k="b1" tabindex="0"><span class="chk" aria-hidden="true"></span><span class="txt"><b>유주트립</b> 여행 캐러셀 발행 대기<em>과천 나들이 후기</em></span></div>
+      <div class="it" data-k="b2" tabindex="0"><span class="chk" aria-hidden="true"></span><span class="txt"><b>유주트립</b> 미니홈피 가족 배너 v2 적용 대기</span></div>
+      <div class="it" data-k="b3" tabindex="0"><span class="chk" aria-hidden="true"></span><span class="txt"><b>인스타 일상</b> ggung.home_ (꿍이네 집) <button class="mini" data-copy="ggung.home_" type="button">복사</button></span></div>
+      <div class="it" data-k="b4" tabindex="0"><span class="chk" aria-hidden="true"></span><span class="txt"><b>인스타</b> 레떼네 세트 대기<em>계정·소개글 묶어서 한 번에</em></span></div>
+      <div class="it" data-k="b5" tabindex="0"><span class="chk" aria-hidden="true"></span><span class="txt"><b>릴스</b> 생일 왕관 릴스 v1 수정 대기</span></div>
+      <div class="it" data-k="b6" tabindex="0"><span class="chk" aria-hidden="true"></span><span class="txt"><b>릴스 · 영상</b> 카페 릴스 본문 2종 · 발표회 영상 v9<em>영상은 음원만 넣으면 마무리</em></span></div>
+      <div class="tools">
+        <button class="copybtn" data-copy="✍️ 블로그·인스타&#10;· 유주트립: 여행 캐러셀 발행 대기&#10;· 유주트립: 미니홈피 가족 배너 v2 적용 대기&#10;· 인스타 일상 ggung.home_ (꿍이네 집)&#10;· 인스타 레떼네 세트 대기&#10;· 생일 왕관 릴스 v1 수정 대기&#10;· 카페 릴스 본문 2종 / 발표회 영상 v9 (음원 대기)">이 파트 복사</button>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- 쇼핑 메모 -->
+  <section class="part" id="p-shop">
+    <button class="part-head" aria-expanded="false">
+      <span class="part-ico">🛒</span>
+      <span class="part-name"><b>쇼핑 메모</b><span>책가방 확정 · 카시트·부츠 비교 중</span></span>
+      <span class="prog">0/4</span>
+      <span class="chev" aria-hidden="true"></span>
+    </button>
+    <div class="part-body"><div class="part-inner">
+      <div class="it" data-k="s1" tabindex="0"><span class="chk" aria-hidden="true"></span><span class="txt"><b>초등 책가방</b> Lee 버디 스트링 블랙 563g · 6만 원대 구매 완료<em>비콜로로 바꿀지만 마지막 확인</em></span></div>
+      <div class="it" data-k="s2" tabindex="0"><span class="chk" aria-hidden="true"></span><span class="txt"><b>토들러 카시트</b> 4종 비교 중<em>무게 · 회전 · 신장 조건</em></span></div>
+      <div class="it" data-k="s3" tabindex="0"><span class="chk" aria-hidden="true"></span><span class="txt"><b>가성비 털부츠</b> 4종 비교 중</span></div>
+      <div class="it" data-k="s4" tabindex="0"><span class="chk" aria-hidden="true"></span><span class="txt"><b>연말 선물 메모</b> 아이들 선물·감사 인사용<em>가격대 정해서 한 번에 사기</em></span></div>
+      <div class="tools">
+        <button class="copybtn" data-copy="🛒 쇼핑 메모&#10;· 초등 책가방: Lee 버디 스트링 블랙 563g 6만 원대 구매 (비콜로 전환 여부만 확인)&#10;· 토들러 카시트 4종 비교 중 (무게 · 회전 · 신장)&#10;· 가성비 털부츠 4종 비교 중&#10;· 연말 선물 메모 (아이들 선물 · 감사 인사용)">이 파트 복사</button>
+      </div>
+    </div></div>
+  </section>
+
+  <div class="foot">
+    <b>레떼네 오피스</b> · 체험단 · 일정 · 블로그 · 쇼핑을 한 화면에<br>
+    체크는 이 기기에만 저장돼요
+    <br><button class="reset" id="reset" type="button">체크 전체 초기화</button>
+  </div>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- 저장 ---------- */
+  var KEY = "lette_office_v1";
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { state = {}; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+  /* ---------- 날짜 · D-day ---------- */
+  var WD = ["일","월","화","수","목","금","토"];
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  var now = new Date();
+  var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  var todayEl = document.getElementById("today");
+  if (todayEl) {
+    todayEl.textContent = today.getFullYear() + "." + pad(today.getMonth() + 1) + "." +
+      pad(today.getDate()) + " (" + WD[today.getDay()] + ")";
+  }
+  var todayCount = 0;
+  document.querySelectorAll(".dl-badge[data-dd]").forEach(function (b) {
+    var parts = b.getAttribute("data-dd").split("-");
+    var d = new Date(+parts[0], +parts[1] - 1, +parts[2]);
+    var diff = Math.round((d - today) / 86400000);
+    var lb = b.querySelector("b"), it = b.querySelector("i");
+    if (lb) lb.textContent = diff === 0 ? "D-DAY" : (diff > 0 ? "D-" + diff : "D+" + (-diff));
+    if (it) it.textContent = pad(+parts[1]) + "/" + pad(+parts[2]);
+    if (diff !== 0) b.classList.add("dn");
+    else todayCount++;
+  });
+  var ddToday = document.getElementById("ddToday");
+  if (ddToday) ddToday.textContent = todayCount ? "오늘 마감 " + todayCount + "건" : "오늘 마감 없음";
+
+  /* ---------- 체크 ---------- */
+  function rows() { return document.querySelectorAll(".row[data-k], .it[data-k]"); }
+  function paint(el) {
+    var on = !!state[el.getAttribute("data-k")];
+    el.classList.toggle("done", on);
+    if (el.getAttribute("role") === "checkbox") el.setAttribute("aria-checked", on ? "true" : "false");
+    var c = el.querySelector(".chk");
+    if (c) c.setAttribute("aria-checked", on ? "true" : "false");
+  }
+  function counts() {
+    var done = 0, total = 0;
+    document.querySelectorAll(".card .row[data-k]").forEach(function (el) {
+      total++; if (state[el.getAttribute("data-k")]) done++;
+    });
+    var dc = document.getElementById("dlCount");
+    if (dc) dc.textContent = done + "/" + total;
+
+    document.querySelectorAll(".part").forEach(function (p) {
+      var d = 0, t = 0;
+      p.querySelectorAll(".it[data-k]").forEach(function (el) {
+        t++; if (state[el.getAttribute("data-k")]) d++;
+      });
+      var pr = p.querySelector(".prog");
+      if (pr) {
+        pr.textContent = d + "/" + t;
+        pr.classList.toggle("full", t > 0 && d === t);
+      }
+    });
+  }
+  function toggle(el) {
+    var k = el.getAttribute("data-k");
+    state[k] = !state[k];
+    paint(el); save(); counts();
+  }
+  rows().forEach(function (el) {
+    el.setAttribute("role", "checkbox");
+    paint(el);
+    el.addEventListener("click", function (e) {
+      if (e.target.closest("a,button")) return;
+      toggle(el);
+    });
+    el.addEventListener("keydown", function (e) {
+      if (e.key === " " || e.key === "Enter") { e.preventDefault(); toggle(el); }
+    });
+  });
+  counts();
+
+  /* ---------- 접이식 ---------- */
+  function setOpen(part, open) {
+    var body = part.querySelector(".part-body");
+    var inner = body.firstElementChild;
+    var head = part.querySelector(".part-head");
+    if (open) {
+      part.classList.add("open");
+      head.setAttribute("aria-expanded", "true");
+      body.style.height = inner.offsetHeight + "px";
+      window.setTimeout(function () {
+        if (part.classList.contains("open")) body.style.height = "auto";
+      }, 340);
+    } else {
+      body.style.height = inner.offsetHeight + "px";
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () { body.style.height = "0px"; });
+      });
+      part.classList.remove("open");
+      head.setAttribute("aria-expanded", "false");
+    }
+  }
+  document.querySelectorAll(".part-head").forEach(function (head) {
+    head.addEventListener("click", function () {
+      var part = head.closest(".part");
+      setOpen(part, !part.classList.contains("open"));
+    });
+  });
+
+  /* ---------- 핀 ---------- */
+  document.querySelectorAll(".pin").forEach(function (pin) {
+    pin.addEventListener("click", function () {
+      var sec = document.getElementById(pin.getAttribute("data-target"));
+      if (!sec) return;
+      setOpen(sec, true);
+      window.setTimeout(function () {
+        sec.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 60);
+      sec.classList.add("flash");
+      window.setTimeout(function () { sec.classList.remove("flash"); }, 1800);
+    });
+  });
+
+  /* ---------- 복사 ---------- */
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;";
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+  function doCopy(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }, function () {
+        return fallbackCopy(text);
+      });
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+  document.querySelectorAll("[data-copy]").forEach(function (btn) {
+    var label = btn.textContent;
+    btn.addEventListener("click", function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      doCopy(btn.getAttribute("data-copy")).then(function (ok) {
+        btn.textContent = ok ? "복사됐어요 ✓" : "복사 실패";
+        btn.classList.add("ok");
+        window.setTimeout(function () {
+          btn.textContent = label;
+          btn.classList.remove("ok");
+        }, 1500);
+      });
+    });
+  });
+
+  /* ---------- 초기화 ---------- */
+  var reset = document.getElementById("reset");
+  if (reset) {
+    reset.addEventListener("click", function () {
+      if (!window.confirm("체크한 항목을 모두 지울까요?")) return;
+      state = {};
+      save();
+      rows().forEach(paint);
+      document.querySelectorAll(".chk").forEach(function (c) { c.setAttribute("aria-checked", "false"); });
+      counts();
+    });
+  }
+
+  /* 창 크기 바뀌면 열린 패널 높이 보정 */
+  window.addEventListener("resize", function () {
+    document.querySelectorAll(".part.open .part-body").forEach(function (b) { b.style.height = "auto"; });
+  });
+})();
+</script>
+</body>
+</html>
